@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="61" viewBox="723 705 92 61" role="img" aria-label="Жизнь прихода">
+  <g fill="none" stroke="#9A792C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M731.8 714.0 L727.1 714.6 L725.5 757.9 C741.9 755.1 754.8 755.3 768.5 762.3 C782.0 755.3 795.5 754.6 812.7 757.9 L810.4 714.7 L805.9 713.7"/>
+    <path d="M732.9 709.5 C745.1 705.8 759.7 707.0 768.4 714.1 C778.5 707.2 793.0 705.8 804.6 709.1 L806.2 751.8 C790.4 748.8 778.0 750.0 768.5 761.0 C758.8 750.8 745.3 748.9 732.1 751.9 Z"/>
+    <path d="M768.4 714.1 L768.5 761.0"/>
+  </g>
+  <g fill="none" stroke="#9A792C" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M788.0 716.6 L788.0 742.2 M785.7 719.0 H790.3 M779.5 725.2 H796.1 M784.3 733.8 L791.5 736.5"/>
+    <path d="M788.0 716.4 l-1.6 1.5 l1.6 1.5 l1.6-1.5 Z M779.6 723.7 l-1.5 1.5 l1.5 1.5 l1.5-1.5 Z M795.9 723.7 l-1.5 1.5 l1.5 1.5 l1.5-1.5 Z" fill="#9A792C" stroke-width=".7"/>
+  </g>
+</svg>

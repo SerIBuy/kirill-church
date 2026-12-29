@@ -125,6 +125,12 @@
         <span class="brand__name">Храм сщмч. Кирилла, митрополита Казанского</span>
         <span class="brand__rule brand__rule--right" aria-hidden="true"></span>
       </a>
+    </div>
+  </header>
+
+  <!-- Меню: полоса, которая остаётся вверху при прокрутке -->
+  <div class="nav-bar">
+    <div class="container">
       <nav class="nav" aria-label="Основное меню">
         <ul class="nav__list" id="primary-nav">
           <li><a class="nav__link" href="index.html">Главная</a></li>
@@ -135,7 +141,7 @@
         </ul>
       </nav>
     </div>
-  </header>
+  </div>
 
   <main id="main">
     <div class="page-head">
@@ -158,136 +164,92 @@
           <p>Начало служб указано по местному времени. В праздники возможны изменения — следите за объявлениями в разделе «Новости».</p>
         </div>
 
-        <div class="table-scroll">
-          <table class="schedule">
-            <caption>Расписание на неделю</caption>
-            <thead>
-              <tr>
-                <th scope="col">Дата</th>
-                <th scope="col">День</th>
-                <th scope="col">Богослужение</th>
-                <th scope="col">Время</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>4 января</td>
-                <td>суббота</td>
-                <td>Всенощное бдение</td>
-                <td>17:00</td>
-              </tr>
-              <tr class="is-feast">
-                <td>5 января</td>
-                <td>воскресенье</td>
-                <td>Божественная литургия, молебен</td>
-                <td>09:00</td>
-              </tr>
-              <tr>
-                <td>6 января</td>
-                <td>понедельник</td>
-                <td>Великое повечерие, навечерие Рождества Христова</td>
-                <td>18:00</td>
-              </tr>
-              <tr class="is-feast">
-                <td>7 января</td>
-                <td>вторник</td>
-                <td>Рождество Христово. Божественная литургия</td>
-                <td>00:00, 09:00</td>
-              </tr>
-              <tr>
-                <td>13 января</td>
-                <td>вторник</td>
-                <td>Всенощное бдение</td>
-                <td>17:00</td>
-              </tr>
-              <tr class="is-feast">
-                <td>14 января</td>
-                <td>среда</td>
-                <td>Божественная литургия, водосвятный молебен</td>
-                <td>09:00</td>
-              </tr>
-              <tr>
-                <td>18 января</td>
-                <td>воскресенье</td>
-                <td>Крещенский сочельник. Великое освящение воды</td>
-                <td>09:00, 12:00</td>
-              </tr>
-              <tr class="is-feast">
-                <td>19 января</td>
-                <td>понедельник</td>
-                <td>Крещение Господне. Божественная литургия</td>
-                <td>09:00</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Список карточек: виден на телефоне вместо таблицы -->
+        <!-- Один список карточек на всех экранах -->
         <p class="schedule-cards__lead">Расписание на неделю</p>
         <ul class="schedule-cards">
           <li class="schedule-card">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">4 января</span>
-              <span class="schedule-card__weekday">суббота</span>
+            <span class="sched-date">
+              <span class="sched-date__day">4 января</span>
+              <span class="sched-date__time">17:00</span>
+              <span class="sched-date__weekday">суббота</span>
             </span>
-            <span class="schedule-card__title">Всенощное бдение</span>
-            <span class="schedule-card__time">17:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Всенощное бдение</span>
+            </div>
           </li>
           <li class="schedule-card schedule-card--feast">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">5 января</span>
-              <span class="schedule-card__weekday">воскресенье</span>
+            <span class="sched-date">
+              <span class="sched-date__day">5 января</span>
+              <span class="sched-date__time">09:00</span>
+              <span class="sched-date__weekday">воскресенье</span>
             </span>
-            <span class="schedule-card__title">Божественная литургия, молебен</span>
-            <span class="schedule-card__time">09:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Божественная литургия, молебен</span>
+              <a class="btn btn--sm" href="#notes">Подать записку</a>
+            </div>
           </li>
           <li class="schedule-card">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">6 января</span>
-              <span class="schedule-card__weekday">понедельник</span>
+            <span class="sched-date">
+              <span class="sched-date__day">6 января</span>
+              <span class="sched-date__time">18:00</span>
+              <span class="sched-date__weekday">понедельник</span>
             </span>
-            <span class="schedule-card__title">Великое повечерие, навечерие Рождества Христова</span>
-            <span class="schedule-card__time">18:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Великое повечерие, навечерие Рождества Христова</span>
+            </div>
           </li>
           <li class="schedule-card schedule-card--feast">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">7 января</span>
-              <span class="schedule-card__weekday">вторник</span>
+            <span class="sched-date">
+              <span class="sched-date__day">7 января</span>
+              <span class="sched-date__time">00:00, 09:00</span>
+              <span class="sched-date__weekday">вторник</span>
             </span>
-            <span class="schedule-card__title">Рождество Христово. Божественная литургия</span>
-            <span class="schedule-card__time">00:00, 09:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Рождество Христово. Божественная литургия</span>
+              <a class="btn btn--sm" href="#notes">Подать записку</a>
+            </div>
           </li>
           <li class="schedule-card">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">13 января</span>
-              <span class="schedule-card__weekday">вторник</span>
+            <span class="sched-date">
+              <span class="sched-date__day">13 января</span>
+              <span class="sched-date__time">17:00</span>
+              <span class="sched-date__weekday">вторник</span>
             </span>
-            <span class="schedule-card__title">Всенощное бдение</span>
-            <span class="schedule-card__time">17:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Всенощное бдение</span>
+            </div>
           </li>
           <li class="schedule-card schedule-card--feast">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">14 января</span>
-              <span class="schedule-card__weekday">среда</span>
+            <span class="sched-date">
+              <span class="sched-date__day">14 января</span>
+              <span class="sched-date__time">09:00</span>
+              <span class="sched-date__weekday">среда</span>
             </span>
-            <span class="schedule-card__title">Божественная литургия, водосвятный молебен</span>
-            <span class="schedule-card__time">09:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Божественная литургия, водосвятный молебен</span>
+              <a class="btn btn--sm" href="#notes">Подать записку</a>
+            </div>
           </li>
           <li class="schedule-card">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">18 января</span>
-              <span class="schedule-card__weekday">воскресенье</span>
+            <span class="sched-date">
+              <span class="sched-date__day">18 января</span>
+              <span class="sched-date__time">09:00, 12:00</span>
+              <span class="sched-date__weekday">воскресенье</span>
             </span>
-            <span class="schedule-card__title">Крещенский сочельник. Великое освящение воды</span>
-            <span class="schedule-card__time">09:00, 12:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Крещенский сочельник. Великое освящение воды</span>
+            </div>
           </li>
           <li class="schedule-card schedule-card--feast">
-            <span class="schedule-card__date">
-              <span class="schedule-card__day">19 января</span>
-              <span class="schedule-card__weekday">понедельник</span>
+            <span class="sched-date">
+              <span class="sched-date__day">19 января</span>
+              <span class="sched-date__time">09:00</span>
+              <span class="sched-date__weekday">понедельник</span>
             </span>
-            <span class="schedule-card__title">Крещение Господне. Божественная литургия</span>
-            <span class="schedule-card__time">09:00</span>
+            <div class="schedule-card__body">
+              <span class="schedule-card__title">Крещение Господне. Божественная литургия</span>
+              <a class="btn btn--sm" href="#notes">Подать записку</a>
+            </div>
           </li>
         </ul>
 

@@ -588,46 +588,73 @@ ol {
 }
 
 /* Богослужения */
+/* Обёртка: на телефоне таблица прокручивается внутри себя и не расширяет страницу */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* На широком экране — строки-карточки с зазором между ними */
 .schedule {
   width: 100%;
-  border-collapse: collapse;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  background: transparent;
   font-size: 1rem;
 }
 .schedule caption {
   text-align: left;
-  padding: 0 0 12px;
+  padding: 0 0 6px;
   color: var(--muted);
   font-size: 0.92rem;
 }
 .schedule th,
 .schedule td {
-  padding: 14px 18px;
+  padding: 16px 20px;
   text-align: left;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
+  vertical-align: middle;
 }
 .schedule thead th {
-  background: var(--paper);
+  background: transparent;
+  border: 0;
+  padding: 0 20px 8px;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: 1.02rem;
-  color: var(--ink);
+  color: var(--muted);
 }
-.schedule tbody tr:last-child td {
-  border-bottom: 0;
+.schedule tbody td {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.schedule tbody td:first-child {
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.schedule tbody td:last-child {
+  border-right: 1px solid var(--line);
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 .schedule td:first-child {
   white-space: nowrap;
   color: var(--ink);
   font-weight: 600;
 }
-.schedule .is-feast {
-  background: rgba(184, 135, 59, 0.07);
+.schedule .is-feast td {
+  background: #fdfaf3;
+  border-color: var(--gold-light);
+}
+.schedule .is-feast td:first-child {
+  box-shadow: inset 3px 0 0 var(--gold), var(--shadow-sm);
+}
+
+/* Список карточек для телефона: показывается вместо таблицы */
+.schedule-cards,
+.schedule-cards__lead {
+  display: none;
 }
 
 /* Инфо-блоки */
@@ -1006,15 +1033,67 @@ ol {
     white-space: normal;
   }
 
-  .schedule {
-    font-size: 0.94rem;
+  /* На телефоне таблица уступает место списку карточек */
+  .table-scroll {
+    display: none;
   }
-  .schedule th,
-  .schedule td {
-    padding: 11px 12px;
+  .schedule-cards__lead {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
-  .schedule td:first-child {
-    white-space: normal;
+  .schedule-cards {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .schedule-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .schedule-card--feast {
+    background: #fdfaf3;
+    border-color: var(--gold-light);
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .schedule-card__date {
+    display: grid;
+    gap: 1px;
+    min-width: 74px;
+    line-height: 1.15;
+  }
+  .schedule-card__day {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .schedule-card__weekday {
+    font-size: 0.78rem;
+    color: var(--gold-deep);
+  }
+  .schedule-card__title {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .schedule-card__time {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    color: var(--ink);
+    white-space: nowrap;
+    text-align: right;
   }
 
   .footer__top {
@@ -1043,9 +1122,7 @@ ol {
     gap: 6px;
     margin: 0;
     padding: 6px;
-    background: rgba(253, 250, 243, 0.94);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    background: #fdfaf3;
     border: 1px solid var(--line);
     border-radius: 999px;
     box-shadow: 0 8px 24px rgba(47, 39, 24, 0.18);

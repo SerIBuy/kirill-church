@@ -1,0 +1,17 @@
+# --- robots.txt для роботов Яндекса и Google ---
+# Замените домен на реальный.
+
+User-agent: *
+Allow: /
+
+# Яндекс: служебные параметры не индексируются
+User-agent: Yandex
+Allow: /
+# Clean-param можно указать при наличии UTM-меток, например:
+# Clean-param: utm_source&utm_medium&utm_campaign /
+
+User-agent: Googlebot
+Allow: /
+
+Host: https://pravoslavny-hram.ru
+Sitemap: https://pravoslavny-hram.ru/sitemap.xml
